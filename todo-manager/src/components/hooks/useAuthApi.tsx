@@ -1,35 +1,41 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 interface LoginProps {
-    name: string,
-    password: string
+    message: string
 }
 
 export default function useAuthApi() {
-    const [user, setUser] = useState<LoginProps[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(false);
 
-    useEffect(() => {
-        const getUser = async () => {
+        const request = async (url: string, body: object ) => {
+            setLoading(true);
             try {
-                const response = await fetch("https://6afb3738730c1d152f334faf.mockapi.io/api/job_application_api/Admins");
-
+                const response = await fetch(url,{
+                    method: "POST",
+                    headers: {
+                        "Content-type": "application/json"
+                    },
+                    body: JSON.stringify(body)
+                });
                 if (!response.ok) {
-                    throw new Error("Failed to fetch admins");
+                    const errorData = await response.json().catch(()=>({message: response.statusText}))
+                    throw new Error(errorData.message || "An unexpected server error occurred")
                 }
-
-                const data: LoginProps[] = await response.json();
-                setUser(data);
-
+                const data: LoginProps = await response.json();
+                return data;
             } catch (error) {
-                console.error(error);
+                console.log(error)
+                throw error
             } finally {
                 setLoading(false);
             }
         };
 
-        getUser();
-    }, []);
+    const getUser = (username: string, password: string) =>
+        request("http://localhost:3000/users", { username, password });
 
-    return { user, loading };
+    const registerUser = (username: string, email: string, password: string) =>
+        request("http://localhost:3000/register", { username, email, password });
+
+    return { getUser, registerUser, loading };
 }

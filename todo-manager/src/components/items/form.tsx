@@ -5,7 +5,7 @@ interface formProps{
 
 export default function Form({ onSubmit, children }: formProps) {
   return (
-    <form onSubmit={onSubmit} className="border border-[#ccc] rounded-[10px] flex flex-col gap-1 p-10 w-[clamp(2rem,400px,50rem)]">
+    <form onSubmit={onSubmit} className="border border-[#ccc] bg-white rounded-[10px] flex flex-col gap-1 p-10 w-[clamp(2rem,400px,50rem)]">
         {children}
     </form>
   );

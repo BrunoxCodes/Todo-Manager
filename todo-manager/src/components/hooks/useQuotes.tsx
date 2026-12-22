@@ -8,7 +8,6 @@ interface quoteProps{
 
 export default function useQuotes() {
     const[quote,setQuote] = useState<quoteProps | null>(null);
-    // const[loader,setLoading] = useState<boolean>(true);
 
     useEffect(()=>{
         const getQuote = async() => {
@@ -19,15 +18,10 @@ export default function useQuotes() {
                 if(!res.ok){
                     throw new Error("Quote not found")
                 }
-
-                console.log(data);
                 setQuote(data)
             }catch(error){
                 console.error(error);
             }
-            // finally{
-            //     setLoading(false)
-            // }
         }
 
         getQuote()
